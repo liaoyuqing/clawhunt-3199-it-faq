@@ -115,6 +115,7 @@ scripts/negative_test.py        反向对照：4 个坏副本必须各自退出 
 docs/checks/check-faq-run.log   check_faq.py 实跑日志（UTF-8）
 docs/checks/negative-run.log    negative_test.py 实跑日志（UTF-8）
 docs/checks/ac-states.log       逐条 AC：编号 | 状态项 | 期望值 | 实测值 | 证据文件
+docs/checks/repo-status.log     匿名读取 FAQ.md / README.md 等四个文件的 HTTP 状态与字节数
 ```
 
 ## 边界说明
