@@ -13,7 +13,7 @@ AC2-06 | 标准答复 <=150 字 | 最大值 <=150 | 最大值 104 | docs/checks/
 AC3-01 | 全文 IP 字面量 | 0 | 0 | docs/checks/check-faq-run.log: FAQ CHECK PASS（IP 断言未报缺陷）
 AC3-02 | 全文 http(s) 与域名写法 | 0 | 0 | docs/checks/check-faq-run.log: FAQ CHECK PASS（URL 断言未报缺陷）
 AC3-03 | 全文疑似密钥串 | 0 | 0 | docs/checks/check-faq-run.log: FAQ CHECK PASS（密钥断言未报缺陷）
-AC3-04 | 全文人名占位 | 0 | 0 | docs/checks/check-faq-run.log: FAQ CHECK PASS（人名断言未报缺陷）
+AC3-04 | 全文姓名样例 | 0 | 0 | docs/checks/check-faq-run.log: FAQ CHECK PASS（人名断言未报缺陷）
 AC4-01 | 检查器对坏副本会变红（反向对照） | 4/4 退出码 1 | 4/4 退出码 1 | docs/checks/negative-run.log
 AC4-02 | 公开仓库匿名可读 README | HTTP 200 | HTTP 200 | docs/checks/repo-status.log
 AC4-03 | 公开仓库匿名可读 FAQ | HTTP 200 | HTTP 200 | docs/checks/repo-status.log

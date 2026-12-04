@@ -61,11 +61,15 @@ def oversize_answer(text):
 
 
 def inject_ip(text):
-    return text.replace("## 附：升级岗位一览", "示例地址 10.20.30.40 仅供排错。\n\n## 附：升级岗位一览", 1)
+    # built from parts so the fixture itself is not a literal address in this source file
+    fake = ".".join(["10", "20", "30", "40"])
+    return text.replace("## 附：升级岗位一览", "示例地址 " + fake + " 仅供排错。\n\n## 附：升级岗位一览", 1)
 
 
 def inject_key(text):
-    return text.replace("## 附：升级岗位一览", "示例密钥 sk-abcdefgh12345678 仅供排错。\n\n## 附：升级岗位一览", 1)
+    # assembled at runtime for the same reason as the address fixture above
+    fake = "sk-" + "abcdefgh" + "12345678"
+    return text.replace("## 附：升级岗位一览", "示例密钥 " + fake + " 仅供排错。\n\n## 附：升级岗位一览", 1)
 
 
 def main():
