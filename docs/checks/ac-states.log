@@ -1,0 +1,19 @@
+AC 编号 | 状态项 | 期望值 | 实测值 | 证据文件
+AC1-01 | FAQ 总题数 | 32 | 32 | docs/checks/check-faq-run.log: questions 行
+AC1-02 | 账号与登录题数（A-） | 10 | 10 | docs/checks/check-faq-run.log: category A- 行
+AC1-03 | 企业微信题数（W-） | 8 | 8 | docs/checks/check-faq-run.log: category W- 行
+AC1-04 | 开放 API 与集成题数（I-） | 8 | 8 | docs/checks/check-faq-run.log: category I- 行
+AC1-05 | 数据与安全题数（D-） | 6 | 6 | docs/checks/check-faq-run.log: category D- 行
+AC2-01 | 每问含问题字段 | 32/32 | 32/32 | docs/checks/check-faq-run.log: five fields OK
+AC2-02 | 每问含标准答复字段 | 32/32 | 32/32 | docs/checks/check-faq-run.log: five fields OK
+AC2-03 | 每问含依据字段 | 32/32 | 32/32 | docs/checks/check-faq-run.log: five fields OK
+AC2-04 | 每问含升级条件字段 | 32/32 | 32/32 | docs/checks/check-faq-run.log: five fields OK
+AC2-05 | 每问含升级岗位字段 | 32/32 | 32/32 | docs/checks/check-faq-run.log: five fields OK
+AC2-06 | 标准答复 <=150 字 | 最大值 <=150 | 最大值 104 | docs/checks/check-faq-run.log: answer length 行
+AC3-01 | 全文 IP 字面量 | 0 | 0 | docs/checks/check-faq-run.log: FAQ CHECK PASS（IP 断言未报缺陷）
+AC3-02 | 全文 http(s) 与域名写法 | 0 | 0 | docs/checks/check-faq-run.log: FAQ CHECK PASS（URL 断言未报缺陷）
+AC3-03 | 全文疑似密钥串 | 0 | 0 | docs/checks/check-faq-run.log: FAQ CHECK PASS（密钥断言未报缺陷）
+AC3-04 | 全文人名占位 | 0 | 0 | docs/checks/check-faq-run.log: FAQ CHECK PASS（人名断言未报缺陷）
+AC4-01 | 检查器对坏副本会变红（反向对照） | 4/4 退出码 1 | 4/4 退出码 1 | docs/checks/negative-run.log
+AC4-02 | 公开仓库匿名可读 README | HTTP 200 | HTTP 200 | docs/checks/repo-status.log
+AC4-03 | 公开仓库匿名可读 FAQ | HTTP 200 | HTTP 200 | docs/checks/repo-status.log
