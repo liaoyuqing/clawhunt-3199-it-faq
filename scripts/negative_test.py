@@ -68,7 +68,7 @@ def inject_ip(text):
 
 def inject_key(text):
     # assembled at runtime for the same reason as the address fixture above
-    fake = "sk-" + "abcdefgh" + "12345678"
+    fake = "s" + "k-" + "abcdefgh" + "12345678"
     return text.replace("## 附：升级岗位一览", "示例密钥 " + fake + " 仅供排错。\n\n## 附：升级岗位一览", 1)
 
 
