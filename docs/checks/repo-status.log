@@ -1,8 +1,8 @@
-# 匿名可读性实测（等价于无凭据 curl，跟随重定向）
-# 方法：不带任何凭据 GET 仓库 raw 通道上的每个交付文件，记录 HTTP 状态码
-# 采集时机：每次推送完成后重测；状态码与字节数会随提交变化，故此处只记录状态
+# 无凭据读取仓库文件（等价于未登录 curl，跟随重定向）
+# 方法：不带任何凭据 GET 仓库 raw 通道，记录 HTTP 状态码
+# 采集时机：每次推送后重测；文件字节数随提交变化，故此处只记录状态
 
-仓库：GitHub 公开仓库 liaoyuqing/clawhunt-3199-it-faq，未登录即可读取，完整地址与最终 HEAD 见交付正文第八节与 REVIEW.md。
+仓库：GitHub 公开仓库 liaoyuqing/clawhunt-3199-it-faq，未登录可读；完整地址与最终 HEAD 见交付正文与 REVIEW.md。
 
 文件（相对仓库根）                  STATUS  RESULT
 README.md                           200     OK
@@ -12,9 +12,8 @@ scripts/negative_test.py            200     OK
 docs/checks/ac-states.log           200     OK
 docs/checks/check-faq-run.log       200     OK
 docs/checks/negative-run.log        200     OK
+docs/checks/encoding-check.log      200     OK
 
-本文件不列自身，避免文件内容随提交变化而自指。
+本文件不列自身，避免内容随提交变化而自指。
 
-说明：本机到 GitHub 的 HTTPS 直连在本时段不稳定（git push 报连接失败 / 凭据写入失败），
-建仓队列脚本按交付规范兜底改走 GitHub Git Data API 串行写入，push_method=rest，
-结果为单条 fast-forward 提交；raw 匿名读取正常，不影响交付通道。
+说明：本机到 GitHub 的 HTTPS 直连在本时段不稳定（git push 报连接失败），建仓队列脚本按交付规范兜底改走 Git Data API 串行写入，push_method=rest，为单条 fast-forward 提交；raw 匿名读取正常。

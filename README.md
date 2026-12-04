@@ -112,11 +112,15 @@ FAQ.md                          主交付：32 问手册
 README.md                       本文件
 scripts/check_faq.py            六项断言自检，PASS 打印 FAQ CHECK: PASS (32/10/8/8/6)
 scripts/negative_test.py        反向对照：4 个坏副本必须各自退出 1
-docs/checks/check-faq-run.log   check_faq.py 实跑日志（UTF-8）
-docs/checks/negative-run.log    negative_test.py 实跑日志（UTF-8）
+docs/checks/check-faq-run.log   check_faq.py 实跑日志（UTF-8 无 BOM）
+docs/checks/negative-run.log    negative_test.py 实跑日志（UTF-8 无 BOM）
 docs/checks/ac-states.log       逐条 AC：编号 | 状态项 | 期望值 | 实测值 | 证据文件
-docs/checks/repo-status.log     匿名读取 FAQ.md / README.md 等四个文件的 HTTP 状态与字节数
+docs/checks/repo-status.log     无凭据读取仓库各文件的 HTTP 状态，逐行记录
 ```
+
+## 编码约定
+
+仓库内所有 `.md`、`.py`、`.log` 文件均为 **UTF-8 无 BOM**（早期一版日志曾被重定向写成 UTF-16LE，已修复并复测；两文件当前均无 BOM、首字节非 `FF FE`）。Windows 下用 PowerShell 重定向输出时请显式指定 `utf8NoBOM` 或改用脚本内写文件。
 
 ## 边界说明
 
