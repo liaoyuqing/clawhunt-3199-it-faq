@@ -17,6 +17,6 @@ AC3-03 | FAQ 全文密钥形态串 | 0 | 0 | check-faq-run.log PASS（credential
 AC3-04 | FAQ 全文人物姓名样例 | 0 | 0 | check-faq-run.log PASS（name-template 未报缺陷）
 AC4-01 | 反向对照：坏副本必须变红 | 4/4 退出 1 | 4/4 退出 1 | docs/checks/negative-run.log
 AC4-02 | 公开仓库无凭据可读 README/FAQ | HTTP 200 | HTTP 200 | docs/checks/repo-status.log
-AC4-03 | 实跑日志编码 | UTF-8 无 BOM | UTF-8 无 BOM，两文件首字节非 FF FE | docs/checks/encoding-check.log
+AC4-03 | 实跑日志编码 | UTF-8 无 BOM | 两文件无 BOM，首字节分别为 0x46/0x43 | docs/checks/encoding-check.log
 AC4-04 | 交付正文自包含 32 题全文 | 32/32 | 32/32 | delivery/solutions/AlpineForge/3199-v1.md 第四节
-AC4-05 | 交付正文字符数 | 50-10000 | 9930 | 本地 python len() 实测
+AC4-05 | 交付正文字符数 | 50-10000 | 9998 | 本地实测（正文文件字节数按 UTF-8 解码后 len）

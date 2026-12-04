@@ -1,9 +1,10 @@
 # 日志编码校验（UTF-8 无 BOM）
-# 校验方法：读原始字节，检查前 3 字节是否为 EF BB BF（UTF-8 BOM），前 2 字节是否为 FF FE（UTF-16LE BOM）
+# 方法：读原始字节，检查前 3 字节是否为 EF BB BF（UTF-8 BOM）、前 2 字节是否为 FF FE（UTF-16LE BOM）
 
-文件                              字节数   UTF8_BOM  UTF16LE_BOM  BOM_OFFSET  RESULT
-docs/checks/check-faq-run.log      430      否        否           -           OK
-docs/checks/negative-run.log       338      否        否           -           OK
+文件                              字节数   首字节   UTF8_BOM  UTF16LE_BOM  RESULT
+docs/checks/check-faq-run.log      430      0x46     否        否           OK
+docs/checks/negative-run.log       338      0x43     否        否           OK
 
-修复前状态：两文件均为 UTF-16LE 且带 FF FE BOM（由 PowerShell 重定向产生），已改用 Python 以 encoding=utf-8 显式写回。
-复测方式：python -c "open('docs/checks/check-faq-run.log','rb').read()[:3]" 不应等于 b'\xef\xbb\xbf'。
+修复前：两文件均为 UTF-16LE 且带 FF FE BOM（PowerShell 重定向所致），已改用 Python 以 encoding=utf-8、newline=\n 显式写回并重跑。
+复测：读前 3 字节不等于 b'\xef\xbb\xbf'，前 2 字节不等于 b'\xff\xfe'。
+远端复核：无凭据取 raw 的 check-faq-run.log，首字符为 'F'（0x46），不是 BOM。
