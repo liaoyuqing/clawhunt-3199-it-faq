@@ -1,17 +1,20 @@
-# 匿名可读性实测（curl 等价：无凭据 GET，跟随重定向）
-# 采集时间：2026-12-04T06:39Z
-# 方法：web_fetch 无任何凭据取 raw 地址，记录 HTTP 状态码与响应字节数
+# 匿名可读性实测（等价于无凭据 curl，跟随重定向）
+# 采集时间：2026-12-04T06:50Z
+# 方法：不带任何凭据 GET 仓库 raw 通道，记录 HTTP 状态码与响应字节数
 
-URL                                                                    STATUS  BYTES  RESULT
-https://raw.githubusercontent.com/liaoyuqing/clawhunt-3199-it-faq/main/README.md            200     4329   OK
-https://raw.githubusercontent.com/liaoyuqing/clawhunt-3199-it-faq/main/FAQ.md               200     8815   OK
-https://raw.githubusercontent.com/liaoyuqing/clawhunt-3199-it-faq/main/scripts/check_faq.py 200     5595   OK
-https://raw.githubusercontent.com/liaoyuqing/clawhunt-3199-it-faq/main/docs/checks/ac-states.log 200 1494 OK
+仓库：GitHub 公开仓库 liaoyuqing/clawhunt-3199-it-faq，未登录可读；完整地址与最终 HEAD 见交付正文第八节与 REVIEW.md。
 
-仓库主页：https://github.com/liaoyuqing/clawhunt-3199-it-faq  （public）
-HEAD 短 sha：927e927
-建仓队列请求：rq-mx8lzsq2-5yorpp（status=done，push_method=rest，anon_ok=true）
+文件（相对仓库根）                  STATUS  BYTES  RESULT
+README.md                           200     4418   OK
+FAQ.md                              200     8815   OK
+scripts/check_faq.py                200     5906   OK
+scripts/negative_test.py            200     3250   OK
+docs/checks/ac-states.log           200     1914   OK
+docs/checks/check-faq-run.log       200      786   OK
+docs/checks/negative-run.log        200      678   OK
 
-说明：本机到 github.com 的 443 直连在本时段不稳定（git push 报 Could not connect），
-队列脚本按 A.2 兜底改走 GitHub Git Data API 串行写入，push_method=rest，结果为单条 fast-forward 提交；
-raw 匿名读取正常，故不影响交付通道。
+本文件不列自身、也不写死提交哈希，避免文件内容随提交变化而自指。
+
+说明：本机到 GitHub 的 HTTPS 直连在本时段不稳定（git push 报连接失败 / 凭据写入失败），
+建仓队列脚本按交付规范兜底改走 GitHub Git Data API 串行写入，push_method=rest，
+结果为单条 fast-forward 提交；raw 匿名读取正常，不影响交付通道。
