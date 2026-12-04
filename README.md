@@ -116,6 +116,7 @@ docs/checks/check-faq-run.log   check_faq.py 实跑日志（UTF-8 无 BOM）
 docs/checks/negative-run.log    negative_test.py 实跑日志（UTF-8 无 BOM）
 docs/checks/ac-states.log       逐条 AC：编号 | 状态项 | 期望值 | 实测值 | 证据文件
 docs/checks/repo-status.log     无凭据读取仓库各文件的 HTTP 状态，逐行记录
+docs/checks/encoding-check.log  两个实跑日志的编码校验结果（UTF-8 无 BOM）
 ```
 
 ## 编码约定
