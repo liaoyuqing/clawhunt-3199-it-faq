@@ -23,13 +23,13 @@ TOTAL_EXPECTED = 32
 
 # (heading prefix, category label, expected count)
 CATEGORIES = [
-    ("A-", "\u8d26\u53f7\u4e0e\u767b\u5f55", 10),
-    ("W-", "\u4f01\u4e1a\u5fae\u4fe1", 8),
-    ("I-", "\u5f00\u653e API \u4e0e\u96c6\u6210", 8),
-    ("D-", "\u6570\u636e\u4e0e\u5b89\u5168", 6),
+    ("A-", "账号与登录", 10),
+    ("W-", "企业微信", 8),
+    ("I-", "开放 API 与集成", 8),
+    ("D-", "数据与安全", 6),
 ]
 
-FIELDS = ["\u95ee\u9898", "\u6807\u51c6\u7b54\u590d", "\u4f9d\u636e", "\u5347\u7ea7\u6761\u4ef6", "\u5347\u7ea7\u5c97\u4f4d"]
+FIELDS = ["问题", "标准答复", "依据", "升级条件", "升级岗位"]
 
 QUESTION_RE = re.compile(r"^###\s+([AWID]-\d{2})\s+(.+?)\s*$")
 FIELD_RE = re.compile(r"^-\s+\*\*(" + "|".join(FIELDS) + r")\*\*\uff1a(.*)$")
@@ -121,9 +121,9 @@ def main(argv):
         if missing:
             failures.append("%s missing field(s): %s" % (q["id"], ", ".join(missing)))
             continue
-        if not q["fields"]["\u95ee\u9898"]:
+        if not q["fields"]["问题"]:
             failures.append("%s empty question text" % q["id"])
-        answer = q["fields"]["\u6807\u51c6\u7b54\u590d"]
+        answer = q["fields"]["标准答复"]
         longest = max(longest, len(answer))
         if len(answer) > ANSWER_LIMIT:
             failures.append("%s answer has %d chars (>%d)" % (q["id"], len(answer), ANSWER_LIMIT))
